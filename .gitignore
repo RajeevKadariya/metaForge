@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Build outputs
+build/
+dist/
+*.spec
+*.AppImage
+*.deb
+
+# MetaForge backups and local scratch files
+*.bak
+*.tmp

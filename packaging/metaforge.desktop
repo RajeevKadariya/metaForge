@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=MetaForge
+GenericName=Metadata editor
+Comment=View and edit PDF, DOCX, Python and filesystem metadata
+Exec=metaforge-gui %f
+TryExec=metaforge-gui
+Icon=metaforge
+Terminal=false
+Categories=Utility;
+MimeType=application/pdf;application/vnd.openxmlformats-officedocument.wordprocessingml.document;text/x-python;
+Keywords=metadata;pdf;docx;xmp;exif;python;
+StartupNotify=true

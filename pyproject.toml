@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "metaforge"
+version = "0.1.0"
+description = "View and edit PDF, DOCX, Python and filesystem metadata from one app"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "MetaForge contributors" }]
+keywords = ["metadata", "pdf", "docx", "xmp", "exif", "linux"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: X11 Applications :: Qt",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Utilities",
+]
+dependencies = [
+  "pikepdf>=8.0",
+  "pypdf>=4.0",
+  "lxml>=4.9",
+]
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.5"]
+dev = ["pytest>=8.0"]
+packaging = ["build>=1.0", "pyinstaller>=6.0"]
+
+[project.scripts]
+metaforge = "metaforge.cli.main:main"
+metaforge-gui = "metaforge.gui.app:main"
+
+[tool.setuptools.packages.find]
+include = ["metaforge*"]
+exclude = ["metaforge.tests*"]
+
+[tool.pytest.ini_options]
+testpaths = ["metaforge/tests"]
+addopts = "-q"
+filterwarnings = [
+  "ignore::DeprecationWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
